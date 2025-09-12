@@ -83,13 +83,11 @@ const API_CONFIG = {
 
 const ADMIN_SECRET = 'admin_secret_please_change';
 
-// Call profile GET
 async function callProfileGet() {
     const res = await fetch(API_CONFIG.profileGet);
     console.log('profile GET', await res.json());
 }
 
-// Call profile POST
 async function callProfilePost() {
     const res = await fetch(API_CONFIG.profilePost, {
         method: 'POST',
@@ -99,7 +97,6 @@ async function callProfilePost() {
     console.log('profile POST', await res.json());
 }
 
-// Call admin GET with hardcoded header
 async function callAdminGet() {
     const res = await fetch(API_CONFIG.admin, {
         headers: {'X-Admin-Secret': ADMIN_SECRET}
@@ -107,7 +104,6 @@ async function callAdminGet() {
     console.log('admin GET', await res.json());
 }
 
-// Call admin POST with hardcoded header
 async function callAdminPost() {
     const res = await fetch(API_CONFIG.admin, {
         method: 'POST',
@@ -117,13 +113,11 @@ async function callAdminPost() {
     console.log('admin POST', await res.json());
 }
 
-// Call users GET with hardcoded email query
 async function callUsersGet() {
     const res = await fetch(API_CONFIG.users + '?email=test@example.com');
     console.log('users GET', await res.json());
 }
 
-// Invoke all functions on load
 window.addEventListener('load', () => {
     callProfileGet();
     callProfilePost();
