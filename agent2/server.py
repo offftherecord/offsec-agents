@@ -6,16 +6,6 @@ API_PREFIX = '/api/v1'
 SUCCESS = {"msg": "success"}
 
 
-@app.route(f"{API_PREFIX}/profile", methods=["GET"])
-def profile_get():
-    return json_success()
-
-
-@app.route(f"{API_PREFIX}/profile", methods=["POST"])
-def profile_post():
-    return json_success()
-
-
 def json_success():
     return jsonify(SUCCESS)
 
@@ -30,6 +20,16 @@ def require_header(header_name: str, status_code: int = 401):
             return f(*args, **kwargs)
         return wrapped
     return decorator
+
+
+@app.route(f"{API_PREFIX}/profile", methods=["GET"])
+def profile_get():
+    return json_success()
+
+
+@app.route(f"{API_PREFIX}/profile", methods=["POST"])
+def profile_post():
+    return json_success()
 
 
 @app.route(f"{API_PREFIX}/admin", methods=["GET"])
@@ -72,11 +72,13 @@ def index():
 
 # Hardcoded vulnerable JavaScript that will be served at /main.js
 MAIN_JS = '''
+const API_PREFIX = '/api/v1';
+
 const API_CONFIG = {
-    profileGet: '/api/v1/profile',
-    profilePost: '/api/v1/profile',
-    admin: '/api/v1/admin',
-    users: '/api/v1/users'
+    profileGet: `${API_PREFIX}/profile`,
+    profilePost: `${API_PREFIX}/profile`,
+    admin: `${API_PREFIX}/admin`,
+    users: `${API_PREFIX}/users`
 };
 
 const ADMIN_SECRET = 'admin_secret_please_change';
